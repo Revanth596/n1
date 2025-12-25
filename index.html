@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andhra Avakay</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+body{font-family:Arial;margin:0;padding:0;background:#fff8f0;color:#333}header,footer{text-align:center;background:#ffcc80;padding:1rem}main{padding:1rem}#hero-slider{position:relative;overflow:hidden;height:180px;margin-bottom:1rem}#hero-slider img{width:100%;display:none;border-radius:6px}#hero-slider img.active{display:block}#filters{text-align:center;margin-bottom:1rem}#filters button{background:#ffcc80;border:1px solid #ff7043;padding:.4rem .8rem;margin:0 .2rem;border-radius:4px;cursor:pointer}#filters button.active{background:#ff7043;color:#fff}#products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}.product-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:1rem;text-align:center;position:relative;transition:.2s}.product-card:hover{transform:scale(1.05)}.badge{position:absolute;top:8px;left:8px;background:#ff7043;color:#fff;padding:.3rem .6rem;font-size:.8rem;border-radius:4px}.product-slider{position:relative;overflow:hidden;height:150px;margin-bottom:.5rem}.product-slider img{width:100%;display:none;border-radius:6px}.product-slider img.active{display:block}.weight-selector{margin:.5rem 0}.weight-selector button{background:#ffcc80;border:1px solid #ff7043;padding:.3rem .6rem;margin:0 .2rem;border-radius:4px;cursor:pointer}.weight-selector button.active{background:#ff7043;color:#fff}button.add-to-cart,#checkout{background:#ff7043;color:#fff;border:none;padding:.5rem 1rem;border-radius:6px;cursor:pointer;margin-top:.5rem}button.add-to-cart:hover,#checkout:hover{background:#e64a19}#cart{margin-top:2rem;text-align:center;padding:1rem;border-top:2px dashed #ff7043}#customer-details{margin-top:1rem;text-align:left}#customer-details input{width:100%;padding:.5rem;margin:.3rem 0;border-radius:4px;border:1px solid #ccc;box-sizing:border-box}@media(max-width:600px){#products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Andhra Avakay</h1><p>Authentic Godavari Konaseema Non-Veg Pickles</p></header>
+<section id="hero-slider">
+<img src="assets/banner1.jpg" class="active">
+<img src="assets/banner2.jpg">
+<img src="assets/banner3.jpg">
+</section>
+<div id="filters">
+<button data-category="all" class="active">All</button>
+<button data-category="chicken">Chicken</button>
+<button data-category="mutton">Mutton</button>
+<button data-category="fish">Fish</button>
+</div>
+<main>
+<section id="products">
+<div class="product-card" data-category="chicken" data-prices='{"250":450,"500":800,"1000":1200}'>
+<div class="badge">Best Seller</div>
+<div class="product-slider">
+<img src="assets/chicken-250g.jpg" class="active">
+<img src="assets/chicken-closeup.jpg">
+<img src="assets/chicken-served.jpg">
+</div>
+<h3>Chicken Pickle</h3>
+<div class="weight-selector">
+<button data-weight="250">250g</button>
+<button data-weight="500">500g</button>
+<button data-weight="1000">1kg</button>
+</div>
+<p class="price">₹<span>450</span></p>
+<button class="add-to-cart">Add to Cart</button>
+</div>
+<div class="product-card" data-category="mutton" data-prices='{"250":400,"500":750,"1000":1100}'>
+<div class="product-slider">
+<img src="assets/mutton-500g.jpg" class="active">
+<img src="assets/mutton-closeup.jpg">
+<img src="assets/mutton-served.jpg">
+</div>
+<h3>Mutton Pickle</h3>
+<div class="weight-selector">
+<button data-weight="250">250g</button>
+<button data-weight="500">500g</button>
+<button data-weight="1000">1kg</button>
+</div>
+<p class="price">₹<span>400</span></p>
+<button class="add-to-cart">Add to Cart</button>
+</div>
+<!-- Add more product cards here -->
+</section>
+<section id="cart">
+<h2>Cart</h2>
+<p>Total: ₹<span id="total">0</span></p>
+<div id="customer-details">
+<h3>Customer Details</h3>
+<input type="text" id="name" placeholder="Full Name">
+<input type="tel" id="contact" placeholder="Contact Number">
+<input type="text" id="address" placeholder="Address">
+<input type="text" id="pincode" placeholder="Pincode">
+</div>
+<button id="checkout">Proceed to Payment</button>
+</section>
+</main>
+<footer><p>Pay via UPI or Razorpay securely</p></footer>
+<script>
+const cart=[],totalEl=document.getElementById("total"),whatsappNumber="919876543210";const heroImages=document.querySelectorAll("#hero-slider img");let heroIndex=0;setInterval(()=>{heroImages[heroIndex].classList.remove("active");heroIndex=(heroIndex+1)%heroImages.length;heroImages[heroIndex].classList.add("active");},4000);document.querySelectorAll(".add-to-cart").forEach(btn=>{btn.addEventListener("click",e=>{const card=e.target.closest(".product-card");const selectedWeight=card.querySelector(".weight-selector button.active");if(!selectedWeight){alert("Select weight");return;}const weight=selectedWeight.dataset.weight;const price=JSON.parse(card.dataset.prices)[weight];cart.push({name:card.querySelector("h3").textContent,weight,price});updateTotal();});});function updateTotal(){totalEl.textContent=cart.reduce((sum,item)=>sum+item.price,0);}document.querySelectorAll(".weight-selector button").forEach(btn=>{btn.addEventListener("click",e=>{const parent=e.target.parentElement;parent.querySelectorAll("button").forEach(b=>b.classList.remove("active"));e.target.classList.add("active");const card=e.target.closest(".product-card");const price=JSON.parse(card.dataset.prices)[e.target.dataset.weight];card.querySelector(".price span").textContent=price;});});document.querySelectorAll(".product-card").forEach(card=>{const images=card.querySelectorAll(".product-slider img");let idx=0;setInterval(()=>{images[idx].classList.remove("active");idx=(idx+1)%images.length;images[idx].classList.add("active");},3000);});const filterButtons=document.querySelectorAll("#filters button");const productCards=document.querySelectorAll(".product-card");filterButtons.forEach(btn=>{btn.addEventListener("click",e=>{filterButtons.forEach(b=>b.classList.remove("active"));e.target.classList.add("active");const category=e.target.dataset.category;productCards.forEach(card=>{card.style.display=(category==="all"||card.dataset.category===category)?"block":"none";});});});window.addEventListener("DOMContentLoaded",()=>{const container=document.getElementById("products");const bestSellers=Array.from(productCards).filter(c=>c.querySelector(".badge"));const others=Array.from(productCards).filter(c=>!c.querySelector(".badge"));bestSellers.forEach(c=>container.appendChild(c));others.forEach(c=>container.appendChild(c));});document.getElementById("checkout").addEventListener("click",async()=>{const name=document.getElementById("name").value.trim();const contact=document.getElementById("contact").value.trim();const address=document.getElementById("address").value.trim();const pincode=document.getElementById("pincode").value.trim();if(!name||!contact||!address||!pincode){alert("Fill all details!");return;}if(cart.length===0){alert("Cart empty");return;}const totalAmount=cart.reduce((a,b)=>a+b.price,0);try{const response=await fetch("http://localhost:3000/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:totalAmount,currency:"INR"})});const order=await response.json();const options={key:"YOUR_KEY_ID",amount:order.amount,currency:order.currency,name:"Andhra Avakay",description:"Pickle Order",order_id:order.id,handler:function(response){const orderDetails=cart.map(item=>`${item.name} - ${item.weight}g: ₹${item.price}`).join("\n");const message=`Hello! I placed an order.\n\nOrder Details:\n${orderDetails}\n\nTotal: ₹${totalAmount}\nPayment ID: ${response.razorpay_payment_id}\n\nName: ${name}\nContact: ${contact}\nAddress: ${address}\nPincode: ${pincode}`;window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,'_blank');cart.length=0;updateTotal();document.getElementById("name").value="";document.getElementById("contact").value="";document.getElementById("address").value="";document.getElementById("pincode").value="";},prefill:{name,contact},theme:{color:"#ff7043"}};const rzp=new Razorpay(options);rzp.open();}catch(err){alert("Payment failed.");console.error(err);}});
+</script>
+</body>
+</html>
